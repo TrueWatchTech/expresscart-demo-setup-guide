@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: expresscart-demo
+
+resources:
+  - namespace.yaml
+  - configmap-observability.yaml
+  - configmap-expresscart.yaml
+  - pvc-mongodb.yaml
+  - deployment-mongodb.yaml
+  - service-mongodb.yaml
+  - pvc-expresscart-uploads.yaml
+  - deployment-expresscart.yaml
+  - service-expresscart.yaml
+  - configmap-nginx.yaml
+  - deployment-nginx.yaml
+  - service-nginx.yaml
+  - job-testdata.yaml

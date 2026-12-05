@@ -1,0 +1,25 @@
+{
+  "monitors": [
+    {
+      "name": "expresscart-high-error-rate",
+      "type": "error_rate",
+      "query": "service:expresscart AND status_code:>=500",
+      "threshold": 0.05,
+      "window": "5m"
+    },
+    {
+      "name": "expresscart-high-latency",
+      "type": "latency",
+      "query": "service:expresscart",
+      "threshold": 2000,
+      "window": "5m"
+    },
+    {
+      "name": "expresscart-low-throughput",
+      "type": "throughput",
+      "query": "service:expresscart",
+      "threshold": 10,
+      "window": "5m"
+    }
+  ]
+}

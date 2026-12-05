@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: expresscart-mongodb
+  namespace: expresscart-demo
+  labels:
+    app: expresscart-mongodb
+spec:
+  selector:
+    app: expresscart-mongodb
+  ports:
+    - name: mongodb
+      port: 27017
+      targetPort: 27017

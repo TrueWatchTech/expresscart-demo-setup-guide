@@ -3,7 +3,13 @@ const tracer = require('dd-trace').init({
     logInjection: true,
 });
 const statsdClient = tracer && tracer.dogstatsd ? tracer.dogstatsd : null;
-const Pyroscope = require('@pyroscope/nodejs');
+let Pyroscope;
+try {
+  Pyroscope = require('@pyroscope/nodejs');
+} catch (e) {
+  console.warn('@pyroscope/nodejs not available, skipping');
+  Pyroscope = null;
+}
 const fs = require('fs');
 const yenv = require('yenv');
 if(fs.existsSync('./env.yaml')){
@@ -43,27 +49,35 @@ if(baseConfig === false){
     console.log(colors.red(`settings.json incorrect: ${ajv.errorsText()}`));
     process.exit(2);
 }
-//Pyroscope
-Pyroscope.init({
-  serverAddress: 'http://host.docker.internal:4040',
-  appName: 'expresscart',
-  tags: {
-    region: 'id',
-    service: 'expresscart',
-    // Add dynamic tags for trace and span IDs
-    get dd_trace_id() {
-      const span = tracer.scope().active();
-      return span ? span.context().toTraceId() : undefined;
-    },
-    get dd_span_id() {
-      const span = tracer.scope().active();
-      return span ? span.context().toSpanId() : undefined;
-    }
-  },
-  logLevel: 'debug',
-});
-// Start Pyroscope
-Pyroscope.start();
+// Profiling - Custom implementation sending pprof directly to DataKit profile input
+// This avoids the pyroscope v0.3.11 CPU profiling bug
+let profilingEnabled = false;
+let profilingService = 'expresscart';
+let profilingEnv = 'devdemo';
+let profilingVersion = '1.0.0';
+let profilingUrl = 'http://host.docker.internal:4040/profiling/v1/input';
+
+try {
+  // Use @datadog/pprof to encode profiles, sample with native profiler
+  require('@datadog/pprof');
+  profilingEnabled = true;
+  profilingService = process.env.DD_SERVICE || 'expresscart';
+  profilingEnv = process.env.DD_ENV || 'devdemo';
+  profilingVersion = process.env.npm_package_version || '1.0.0';
+  profilingUrl = process.env.PROFILING_URL || 'http://host.docker.internal:9529/profiling/v1/input';
+  console.log('Profiling enabled (native + pprof -> DataKit)');
+} catch (e) {
+  console.warn('Profiling not available:', e.message);
+}
+
+// Pyroscope on-demand profiling endpoints (heap works, CPU has bug)
+// Pyroscope already declared at line 6
+try {
+  Pyroscope = require('@pyroscope/nodejs');
+} catch (e) {
+  console.warn('@pyroscope/nodejs not available, skipping');
+  Pyroscope = null;
+}
 
 // Validate the payment gateway config
 _.forEach(config.paymentGateway, (gateway) => {
@@ -117,6 +131,168 @@ const transactions = require('./routes/transactions');
 const reviews = require('./routes/reviews');
 
 const app = express();
+
+// Profiling endpoints - @datadog/pprof -> DataKit
+// NOTE: Pyroscope's expressMiddleware is NOT used - it has a bug (wall-profiler.js labels) and would shadow these routes.
+if (profilingEnabled) {
+  const pprof = require('@datadog/pprof');
+  const fetch = require('node-fetch');
+  const fs = require('fs');
+
+  // Helper: start/stop time (CPU) profiler safely
+  function startTimeProfiler() {
+    if (pprof.time.isStarted()) {
+      try { pprof.time.stop(); } catch (e) {}
+    }
+    pprof.time.start();
+  }
+
+  // CPU profiling endpoint
+  // pprof.time.profile() is async: starts, waits duration, stops, returns serialized profile
+  app.get('/debug/pprof/profile', async (req, res) => {
+    try {
+      const seconds = Math.min(Math.max(parseInt(req.query.seconds) || 10, 1), 60);
+
+      // profile() is async: internally starts sampling, waits duration, stops, returns serialized profile
+      const profile = await pprof.time.profile({ durationMillis: seconds * 1000 });
+
+      // Encode to pprof format (encode is async in this version)
+      const pprofProfile = await pprof.encode(profile);
+
+      res.setHeader('Content-Type', 'application/octet-stream');
+      res.setHeader('Content-Disposition', 'attachment; filename="profile.pb.gz"');
+      res.send(pprofProfile);
+    } catch (e) {
+      console.error('CPU profile error:', e.message);
+      try { pprof.time.stop(); } catch (e2) {}
+      res.status(500).send('Internal Server Error');
+    }
+  });
+
+  // Heap profiling endpoint
+  app.get('/debug/pprof/heap', async (req, res) => {
+    try {
+      // Start heap profiling
+      pprof.heap.start(524288, 32);
+
+      // Wait briefly to collect samples
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      const profile = pprof.heap.profile();
+      pprof.heap.stop();
+
+      // Encode to pprof format
+      const pprofProfile = await pprof.encode(profile);
+
+      res.setHeader('Content-Type', 'application/octet-stream');
+      res.setHeader('Content-Disposition', 'attachment; filename="heap.pb.gz"');
+      res.send(pprofProfile);
+    } catch (e) {
+      console.error('Heap profile error:', e);
+      pprof.heap.stop();
+      res.status(500).send('Internal Server Error');
+    }
+  });
+
+  // Continuous profiling - push heap profiles to DataKit every minute
+  setInterval(async () => {
+    if (!profilingEnabled) return;
+
+    try {
+      // Start heap profiling
+      pprof.heap.start(524288, 32);
+
+      // Wait briefly to collect samples
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      const profile = pprof.heap.profile();
+      pprof.heap.stop();
+
+      // Encode to pprof format
+      const pprofProfile = await pprof.encode(profile);
+
+      // Build dd-trace-compatible event JSON per DataKit profile input spec
+      // Matches dd-trace EventSerializer.getEventJSON() shape
+      const nodeVersion = process.version.slice(1); // strip leading 'v'
+      const eventJson = {
+        attachments: ['heap.pprof'],
+        start: new Date(Date.now() - 30000).toISOString(),
+        end: new Date(Date.now()).toISOString(),
+        family: 'node',
+        version: '4',
+        tags_profiler: [
+          'language:javascript',
+          'runtime:nodejs',
+          `runtime_arch:${process.arch}`,
+          `runtime_os:${process.platform}`,
+          `runtime_version:${process.version}`,
+          `process_id:${process.pid}`,
+          `profiler_version:${require('./package.json').version}`,
+          'format:pprof',
+          `service:${profilingService}`,
+          `env:${profilingEnv}`,
+          `version:${profilingVersion}`
+        ].join(','),
+        info: {
+          application: {
+            env: profilingEnv,
+            service: profilingService,
+            start_time: new Date(process.uptime() * -1000 + Date.now()).toISOString(),
+            version: profilingVersion
+          },
+          platform: {
+            hostname: require('os').hostname(),
+            kernel_name: require('os').type(),
+            kernel_release: require('os').release(),
+            kernel_version: require('os').version()
+          },
+          profiler: {
+            activation: 'unknown',
+            ssi: { mechanism: 'none' },
+            version: require('./package.json').version
+          },
+          runtime: {
+            available_processors: require('os').cpus().length,
+            engine: 'nodejs',
+            libuv_threadpool_size: 4,
+            version: nodeVersion
+          }
+        }
+      };
+
+      const formData = new FormData();
+      // dd-trace field naming: field name = profile type (heap/cpu), filename = `${type}.pprof`
+      formData.append('heap', new Blob([pprofProfile], { type: 'application/octet-stream' }), 'heap.pprof');
+      // Event JSON with metadata (matching dd-trace EventSerializer)
+      formData.append('event', new Blob([JSON.stringify(eventJson)], { type: 'application/json' }), 'event.json');
+
+      const heapRes = await fetch(profilingUrl, {
+        method: 'POST',
+        headers: {
+          ...formData.getHeaders(),
+          'DD-EVP-ORIGIN': 'dd-trace-js',
+          'DD-EVP-ORIGIN-VERSION': '0.1.0'
+        },
+        body: formData,
+        timeout: 10000
+      });
+
+      if (!heapRes.ok) {
+        console.warn('Heap profile push failed:', heapRes.status, await heapRes.text());
+      } else {
+        console.log('Heap profile pushed to DataKit');
+      }
+
+      if (!heapRes.ok) {
+        console.warn('Heap profile push failed:', heapRes.status);
+      } else {
+        console.log('Heap profile pushed to DataKit');
+      }
+    } catch (e) {
+      // Ignore send errors silently
+    }
+  }, 60000); // Every minute
+}
 
 // Emit a Datadog custom metric for every HTTP request
 if(statsdClient){
@@ -555,6 +731,8 @@ app.on('uncaughtException', (err) => {
     process.exit(2);
 });
 
+console.log('In app.js, about to call initDb with URL:', config.databaseConnectionString);
+console.log('In app.js, about to call initDb with URL:', config.databaseConnectionString);
 initDb(config.databaseConnectionString, async (err, db) => {
     // On connection error we display then exit
     if(err){
@@ -616,7 +794,9 @@ initDb(config.databaseConnectionString, async (err, db) => {
 
     // Start the app
     try{
-        await app.listen(app.get('port'));
+        if(process.env.NODE_ENV !== 'test'){
+            await app.listen(app.get('port'));
+        }
         app.emit('appStarted');
         if(process.env.NODE_ENV !== 'test'){
             console.log(colors.green(`expressCart running on host: http://localhost:${app.get('port')}`));

@@ -1,0 +1,1532 @@
+{
+  "config": {
+    "configFile": "/home/agungdarmawan/expresscart-demo/playwright.config.js",
+    "rootDir": "/home/agungdarmawan/expresscart-demo/test/load",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 10
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/agungdarmawan/expresscart-demo/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 10
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/agungdarmawan/expresscart-demo/test/load",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "playwright-report/load-test-results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report/html"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.59.1",
+    "workers": 10,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "checkout-load.spec.js",
+      "file": "checkout-load.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Checkout load test",
+          "file": "checkout-load.spec.js",
+          "line": 55,
+          "column": 6,
+          "specs": [
+            {
+              "title": "checkout worker 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 63260,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "User 1796487152515-0-0: checkout completed in 2779ms\n"
+                        },
+                        {
+                          "text": "User 1796487155295-0-1: checkout completed in 2325ms\n"
+                        },
+                        {
+                          "text": "User 1796487157620-0-2: checkout completed in 2428ms\n"
+                        },
+                        {
+                          "text": "User 1796487160048-0-3: checkout completed in 1908ms\n"
+                        },
+                        {
+                          "text": "User 1796487161956-0-4: checkout completed in 2409ms\n"
+                        },
+                        {
+                          "text": "User 1796487164365-0-5: checkout completed in 2213ms\n"
+                        },
+                        {
+                          "text": "User 1796487166578-0-6: checkout completed in 1598ms\n"
+                        },
+                        {
+                          "text": "User 1796487168176-0-7: checkout completed in 2333ms\n"
+                        },
+                        {
+                          "text": "User 1796487170510-0-8: checkout completed in 2163ms\n"
+                        },
+                        {
+                          "text": "User 1796487172673-0-9: checkout completed in 2134ms\n"
+                        },
+                        {
+                          "text": "User 1796487174807-0-10: checkout completed in 2367ms\n"
+                        },
+                        {
+                          "text": "User 1796487177174-0-11: checkout completed in 1995ms\n"
+                        },
+                        {
+                          "text": "User 1796487179169-0-12: checkout completed in 2186ms\n"
+                        },
+                        {
+                          "text": "User 1796487181356-0-13: checkout completed in 2154ms\n"
+                        },
+                        {
+                          "text": "User 1796487183510-0-14: checkout completed in 3298ms\n"
+                        },
+                        {
+                          "text": "User 1796487186809-0-15: checkout completed in 3772ms\n"
+                        },
+                        {
+                          "text": "User 1796487190582-0-16: checkout completed in 2767ms\n"
+                        },
+                        {
+                          "text": "User 1796487193350-0-17: checkout completed in 2820ms\n"
+                        },
+                        {
+                          "text": "User 1796487196170-0-18: checkout completed in 2620ms\n"
+                        },
+                        {
+                          "text": "User 1796487198790-0-19: checkout completed in 2243ms\n"
+                        },
+                        {
+                          "text": "User 1796487201033-0-20: checkout completed in 2972ms\n"
+                        },
+                        {
+                          "text": "User 1796487204006-0-21: checkout completed in 2691ms\n"
+                        },
+                        {
+                          "text": "User 1796487206698-0-22: checkout completed in 2375ms\n"
+                        },
+                        {
+                          "text": "User 1796487209073-0-23: checkout completed in 2797ms\n"
+                        },
+                        {
+                          "text": "User 1796487211870-0-24: checkout completed in 3876ms\n"
+                        },
+                        {
+                          "text": "Worker 1: completed 25 checkouts\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:12:32.455Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d20367f1c5e6c694cf00-d3eafa8521bb062cd443",
+              "file": "checkout-load.spec.js",
+              "line": 57,
+              "column": 5
+            },
+            {
+              "title": "checkout worker 2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 63223,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "User 1796487152555-1-0: checkout completed in 2730ms\n"
+                        },
+                        {
+                          "text": "User 1796487155286-1-1: checkout completed in 2336ms\n"
+                        },
+                        {
+                          "text": "User 1796487157622-1-2: checkout completed in 2005ms\n"
+                        },
+                        {
+                          "text": "User 1796487159627-1-3: checkout completed in 2015ms\n"
+                        },
+                        {
+                          "text": "User 1796487161642-1-4: checkout completed in 2278ms\n"
+                        },
+                        {
+                          "text": "User 1796487163920-1-5: checkout completed in 2653ms\n"
+                        },
+                        {
+                          "text": "User 1796487166574-1-6: checkout completed in 2084ms\n"
+                        },
+                        {
+                          "text": "User 1796487168658-1-7: checkout completed in 2233ms\n"
+                        },
+                        {
+                          "text": "User 1796487170892-1-8: checkout completed in 2177ms\n"
+                        },
+                        {
+                          "text": "User 1796487173073-1-9: checkout completed in 2454ms\n"
+                        },
+                        {
+                          "text": "User 1796487175527-1-10: checkout completed in 1940ms\n"
+                        },
+                        {
+                          "text": "User 1796487177467-1-11: checkout completed in 2267ms\n"
+                        },
+                        {
+                          "text": "User 1796487179735-1-12: checkout completed in 2387ms\n"
+                        },
+                        {
+                          "text": "User 1796487182123-1-13: checkout completed in 2895ms\n"
+                        },
+                        {
+                          "text": "User 1796487185018-1-14: checkout completed in 2752ms\n"
+                        },
+                        {
+                          "text": "User 1796487187770-1-15: checkout completed in 3532ms\n"
+                        },
+                        {
+                          "text": "User 1796487191303-1-16: checkout completed in 2933ms\n"
+                        },
+                        {
+                          "text": "User 1796487194236-1-17: checkout completed in 3254ms\n"
+                        },
+                        {
+                          "text": "User 1796487197490-1-18: checkout completed in 2690ms\n"
+                        },
+                        {
+                          "text": "User 1796487200180-1-19: checkout completed in 3226ms\n"
+                        },
+                        {
+                          "text": "User 1796487203407-1-20: checkout completed in 2877ms\n"
+                        },
+                        {
+                          "text": "User 1796487206284-1-21: checkout completed in 2262ms\n"
+                        },
+                        {
+                          "text": "User 1796487208546-1-22: checkout completed in 2679ms\n"
+                        },
+                        {
+                          "text": "User 1796487211225-1-23: checkout completed in 4528ms\n"
+                        },
+                        {
+                          "text": "Worker 2: completed 24 checkouts\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:12:32.524Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d20367f1c5e6c694cf00-0f9b68510ab299d3f9f2",
+              "file": "checkout-load.spec.js",
+              "line": 57,
+              "column": 5
+            },
+            {
+              "title": "checkout worker 3",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 62846,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "User 1796487152597-2-0: checkout completed in 2698ms\n"
+                        },
+                        {
+                          "text": "User 1796487155295-2-1: checkout completed in 2140ms\n"
+                        },
+                        {
+                          "text": "User 1796487157436-2-2: checkout completed in 2056ms\n"
+                        },
+                        {
+                          "text": "User 1796487159492-2-3: checkout completed in 2393ms\n"
+                        },
+                        {
+                          "text": "User 1796487161885-2-4: checkout completed in 1980ms\n"
+                        },
+                        {
+                          "text": "User 1796487163865-2-5: checkout completed in 2616ms\n"
+                        },
+                        {
+                          "text": "User 1796487166481-2-6: checkout completed in 1977ms\n"
+                        },
+                        {
+                          "text": "User 1796487168458-2-7: checkout completed in 1876ms\n"
+                        },
+                        {
+                          "text": "User 1796487170335-2-8: checkout completed in 1786ms\n"
+                        },
+                        {
+                          "text": "User 1796487172121-2-9: checkout completed in 2678ms\n"
+                        },
+                        {
+                          "text": "User 1796487174800-2-10: checkout completed in 2393ms\n"
+                        },
+                        {
+                          "text": "User 1796487177194-2-11: checkout completed in 2152ms\n"
+                        },
+                        {
+                          "text": "User 1796487179346-2-12: checkout completed in 2101ms\n"
+                        },
+                        {
+                          "text": "User 1796487181447-2-13: checkout completed in 2482ms\n"
+                        },
+                        {
+                          "text": "User 1796487183930-2-14: checkout completed in 3077ms\n"
+                        },
+                        {
+                          "text": "User 1796487187008-2-15: checkout completed in 3327ms\n"
+                        },
+                        {
+                          "text": "User 1796487190336-2-16: checkout completed in 2897ms\n"
+                        },
+                        {
+                          "text": "User 1796487193234-2-17: checkout completed in 2632ms\n"
+                        },
+                        {
+                          "text": "User 1796487195866-2-18: checkout completed in 2776ms\n"
+                        },
+                        {
+                          "text": "User 1796487198642-2-19: checkout completed in 2184ms\n"
+                        },
+                        {
+                          "text": "User 1796487200827-2-20: checkout completed in 2977ms\n"
+                        },
+                        {
+                          "text": "User 1796487203804-2-21: checkout completed in 2520ms\n"
+                        },
+                        {
+                          "text": "User 1796487206324-2-22: checkout completed in 2218ms\n"
+                        },
+                        {
+                          "text": "User 1796487208543-2-23: checkout completed in 3302ms\n"
+                        },
+                        {
+                          "text": "User 1796487211845-2-24: checkout completed in 3573ms\n"
+                        },
+                        {
+                          "text": "Worker 3: completed 25 checkouts\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:12:32.574Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d20367f1c5e6c694cf00-7bf02fb91589b66a9269",
+              "file": "checkout-load.spec.js",
+              "line": 57,
+              "column": 5
+            },
+            {
+              "title": "checkout worker 4",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 60770,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "User 1796487152607-3-0: checkout completed in 2691ms\n"
+                        },
+                        {
+                          "text": "User 1796487155299-3-1: checkout completed in 2330ms\n"
+                        },
+                        {
+                          "text": "User 1796487157630-3-2: checkout completed in 2179ms\n"
+                        },
+                        {
+                          "text": "User 1796487159809-3-3: checkout completed in 2348ms\n"
+                        },
+                        {
+                          "text": "User 1796487162157-3-4: checkout completed in 2249ms\n"
+                        },
+                        {
+                          "text": "User 1796487164407-3-5: checkout completed in 2166ms\n"
+                        },
+                        {
+                          "text": "User 1796487166573-3-6: checkout completed in 1885ms\n"
+                        },
+                        {
+                          "text": "User 1796487168458-3-7: checkout completed in 2049ms\n"
+                        },
+                        {
+                          "text": "User 1796487170508-3-8: checkout completed in 1944ms\n"
+                        },
+                        {
+                          "text": "User 1796487172456-3-9: checkout completed in 2338ms\n"
+                        },
+                        {
+                          "text": "User 1796487174794-3-10: checkout completed in 2379ms\n"
+                        },
+                        {
+                          "text": "User 1796487177173-3-11: checkout completed in 2164ms\n"
+                        },
+                        {
+                          "text": "User 1796487179337-3-12: checkout completed in 2124ms\n"
+                        },
+                        {
+                          "text": "User 1796487181461-3-13: checkout completed in 2711ms\n"
+                        },
+                        {
+                          "text": "User 1796487184173-3-14: checkout completed in 2820ms\n"
+                        },
+                        {
+                          "text": "User 1796487186993-3-15: checkout completed in 3572ms\n"
+                        },
+                        {
+                          "text": "User 1796487190566-3-16: checkout completed in 2779ms\n"
+                        },
+                        {
+                          "text": "User 1796487193347-3-17: checkout completed in 2162ms\n"
+                        },
+                        {
+                          "text": "User 1796487195509-3-18: checkout completed in 2651ms\n"
+                        },
+                        {
+                          "text": "User 1796487198160-3-19: checkout completed in 2026ms\n"
+                        },
+                        {
+                          "text": "User 1796487200187-3-20: checkout completed in 3221ms\n"
+                        },
+                        {
+                          "text": "User 1796487203409-3-21: checkout completed in 2075ms\n"
+                        },
+                        {
+                          "text": "User 1796487205484-3-22: checkout completed in 2268ms\n"
+                        },
+                        {
+                          "text": "User 1796487207752-3-23: checkout completed in 3012ms\n"
+                        },
+                        {
+                          "text": "User 1796487210764-3-24: checkout completed in 2596ms\n"
+                        },
+                        {
+                          "text": "Worker 4: completed 25 checkouts\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:12:32.574Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d20367f1c5e6c694cf00-0616f8a908b7474b1b44",
+              "file": "checkout-load.spec.js",
+              "line": 57,
+              "column": 5
+            },
+            {
+              "title": "checkout worker 5",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 63171,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "User 1796487152613-4-0: checkout completed in 2672ms\n"
+                        },
+                        {
+                          "text": "User 1796487155286-4-1: checkout completed in 2149ms\n"
+                        },
+                        {
+                          "text": "User 1796487157435-4-2: checkout completed in 1298ms\n"
+                        },
+                        {
+                          "text": "User 1796487158734-4-3: checkout completed in 2907ms\n"
+                        },
+                        {
+                          "text": "User 1796487161641-4-4: checkout completed in 2220ms\n"
+                        },
+                        {
+                          "text": "User 1796487163861-4-5: checkout completed in 2043ms\n"
+                        },
+                        {
+                          "text": "User 1796487165904-4-6: checkout completed in 2760ms\n"
+                        },
+                        {
+                          "text": "User 1796487168664-4-7: checkout completed in 1851ms\n"
+                        },
+                        {
+                          "text": "User 1796487170515-4-8: checkout completed in 2296ms\n"
+                        },
+                        {
+                          "text": "User 1796487172811-4-9: checkout completed in 1999ms\n"
+                        },
+                        {
+                          "text": "User 1796487174810-4-10: checkout completed in 2203ms\n"
+                        },
+                        {
+                          "text": "User 1796487177013-4-11: checkout completed in 2156ms\n"
+                        },
+                        {
+                          "text": "User 1796487179169-4-12: checkout completed in 2280ms\n"
+                        },
+                        {
+                          "text": "User 1796487181450-4-13: checkout completed in 2323ms\n"
+                        },
+                        {
+                          "text": "User 1796487183773-4-14: checkout completed in 3236ms\n"
+                        },
+                        {
+                          "text": "User 1796487187009-4-15: checkout completed in 3553ms\n"
+                        },
+                        {
+                          "text": "User 1796487190563-4-16: checkout completed in 2781ms\n"
+                        },
+                        {
+                          "text": "User 1796487193345-4-17: checkout completed in 2489ms\n"
+                        },
+                        {
+                          "text": "User 1796487195834-4-18: checkout completed in 2468ms\n"
+                        },
+                        {
+                          "text": "User 1796487198302-4-19: checkout completed in 2149ms\n"
+                        },
+                        {
+                          "text": "User 1796487200451-4-20: checkout completed in 2959ms\n"
+                        },
+                        {
+                          "text": "User 1796487203411-4-21: checkout completed in 2033ms\n"
+                        },
+                        {
+                          "text": "User 1796487205444-4-22: checkout completed in 2504ms\n"
+                        },
+                        {
+                          "text": "User 1796487207948-4-23: checkout completed in 2990ms\n"
+                        },
+                        {
+                          "text": "User 1796487210938-4-24: checkout completed in 4826ms\n"
+                        },
+                        {
+                          "text": "Worker 5: completed 25 checkouts\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:12:32.594Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d20367f1c5e6c694cf00-70e5f02f8eda013d3b9e",
+              "file": "checkout-load.spec.js",
+              "line": 57,
+              "column": 5
+            },
+            {
+              "title": "checkout worker 6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 63406,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "User 1796487152606-5-0: checkout completed in 2680ms\n"
+                        },
+                        {
+                          "text": "User 1796487155287-5-1: checkout completed in 2150ms\n"
+                        },
+                        {
+                          "text": "User 1796487157438-5-2: checkout completed in 2181ms\n"
+                        },
+                        {
+                          "text": "User 1796487159619-5-3: checkout completed in 2337ms\n"
+                        },
+                        {
+                          "text": "User 1796487161956-5-4: checkout completed in 2594ms\n"
+                        },
+                        {
+                          "text": "User 1796487164550-5-5: checkout completed in 2029ms\n"
+                        },
+                        {
+                          "text": "User 1796487166580-5-6: checkout completed in 2078ms\n"
+                        },
+                        {
+                          "text": "User 1796487168658-5-7: checkout completed in 1682ms\n"
+                        },
+                        {
+                          "text": "User 1796487170340-5-8: checkout completed in 2109ms\n"
+                        },
+                        {
+                          "text": "User 1796487172453-5-9: checkout completed in 2359ms\n"
+                        },
+                        {
+                          "text": "User 1796487174812-5-10: checkout completed in 2199ms\n"
+                        },
+                        {
+                          "text": "User 1796487177011-5-11: checkout completed in 1754ms\n"
+                        },
+                        {
+                          "text": "User 1796487178765-5-12: checkout completed in 2310ms\n"
+                        },
+                        {
+                          "text": "User 1796487181075-5-13: checkout completed in 2699ms\n"
+                        },
+                        {
+                          "text": "User 1796487183774-5-14: checkout completed in 2688ms\n"
+                        },
+                        {
+                          "text": "User 1796487186464-5-15: checkout completed in 4126ms\n"
+                        },
+                        {
+                          "text": "User 1796487190591-5-16: checkout completed in 2755ms\n"
+                        },
+                        {
+                          "text": "User 1796487193347-5-17: checkout completed in 2649ms\n"
+                        },
+                        {
+                          "text": "User 1796487195996-5-18: checkout completed in 2648ms\n"
+                        },
+                        {
+                          "text": "User 1796487198644-5-19: checkout completed in 2397ms\n"
+                        },
+                        {
+                          "text": "User 1796487201041-5-20: checkout completed in 2964ms\n"
+                        },
+                        {
+                          "text": "User 1796487204006-5-21: checkout completed in 2692ms\n"
+                        },
+                        {
+                          "text": "User 1796487206699-5-22: checkout completed in 2381ms\n"
+                        },
+                        {
+                          "text": "User 1796487209080-5-23: checkout completed in 2793ms\n"
+                        },
+                        {
+                          "text": "User 1796487211873-5-24: checkout completed in 4119ms\n"
+                        },
+                        {
+                          "text": "Worker 6: completed 25 checkouts\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:12:32.581Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d20367f1c5e6c694cf00-1869a9f992775ba34723",
+              "file": "checkout-load.spec.js",
+              "line": 57,
+              "column": 5
+            },
+            {
+              "title": "checkout worker 7",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 61802,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "User 1796487152556-6-0: checkout completed in 2979ms\n"
+                        },
+                        {
+                          "text": "User 1796487155536-6-1: checkout completed in 2333ms\n"
+                        },
+                        {
+                          "text": "User 1796487157869-6-2: checkout completed in 2312ms\n"
+                        },
+                        {
+                          "text": "User 1796487160181-6-3: checkout completed in 2224ms\n"
+                        },
+                        {
+                          "text": "User 1796487162405-6-4: checkout completed in 2418ms\n"
+                        },
+                        {
+                          "text": "User 1796487164826-6-5: checkout completed in 2228ms\n"
+                        },
+                        {
+                          "text": "User 1796487167054-6-6: checkout completed in 2162ms\n"
+                        },
+                        {
+                          "text": "User 1796487169216-6-7: checkout completed in 2180ms\n"
+                        },
+                        {
+                          "text": "User 1796487171400-6-8: checkout completed in 2298ms\n"
+                        },
+                        {
+                          "text": "User 1796487173698-6-9: checkout completed in 2752ms\n"
+                        },
+                        {
+                          "text": "User 1796487176451-6-10: checkout completed in 2314ms\n"
+                        },
+                        {
+                          "text": "User 1796487178766-6-11: checkout completed in 2682ms\n"
+                        },
+                        {
+                          "text": "User 1796487181449-6-12: checkout completed in 2597ms\n"
+                        },
+                        {
+                          "text": "User 1796487184046-6-13: checkout completed in 2953ms\n"
+                        },
+                        {
+                          "text": "User 1796487186999-6-14: checkout completed in 3579ms\n"
+                        },
+                        {
+                          "text": "User 1796487190579-6-15: checkout completed in 2657ms\n"
+                        },
+                        {
+                          "text": "User 1796487193237-6-16: checkout completed in 2485ms\n"
+                        },
+                        {
+                          "text": "User 1796487195722-6-17: checkout completed in 2281ms\n"
+                        },
+                        {
+                          "text": "User 1796487198003-6-18: checkout completed in 2492ms\n"
+                        },
+                        {
+                          "text": "User 1796487200495-6-19: checkout completed in 3303ms\n"
+                        },
+                        {
+                          "text": "User 1796487203799-6-20: checkout completed in 2639ms\n"
+                        },
+                        {
+                          "text": "User 1796487206438-6-21: checkout completed in 2107ms\n"
+                        },
+                        {
+                          "text": "User 1796487208545-6-22: checkout completed in 2933ms\n"
+                        },
+                        {
+                          "text": "User 1796487211478-6-23: checkout completed in 2850ms\n"
+                        },
+                        {
+                          "text": "Worker 7: completed 24 checkouts\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:12:32.513Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d20367f1c5e6c694cf00-428ab1da8d03a4a3dd17",
+              "file": "checkout-load.spec.js",
+              "line": 57,
+              "column": 5
+            },
+            {
+              "title": "checkout worker 8",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 7,
+                      "status": "passed",
+                      "duration": 61416,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "User 1796487152526-7-0: checkout completed in 2436ms\n"
+                        },
+                        {
+                          "text": "User 1796487154963-7-1: checkout completed in 2655ms\n"
+                        },
+                        {
+                          "text": "User 1796487157618-7-2: checkout completed in 1877ms\n"
+                        },
+                        {
+                          "text": "User 1796487159495-7-3: checkout completed in 2405ms\n"
+                        },
+                        {
+                          "text": "User 1796487161903-7-4: checkout completed in 2017ms\n"
+                        },
+                        {
+                          "text": "User 1796487163920-7-5: checkout completed in 2656ms\n"
+                        },
+                        {
+                          "text": "User 1796487166576-7-6: checkout completed in 1880ms\n"
+                        },
+                        {
+                          "text": "User 1796487168456-7-7: checkout completed in 1673ms\n"
+                        },
+                        {
+                          "text": "User 1796487170133-7-8: checkout completed in 2528ms\n"
+                        },
+                        {
+                          "text": "User 1796487172661-7-9: checkout completed in 2316ms\n"
+                        },
+                        {
+                          "text": "User 1796487174977-7-10: checkout completed in 2215ms\n"
+                        },
+                        {
+                          "text": "User 1796487177192-7-11: checkout completed in 2160ms\n"
+                        },
+                        {
+                          "text": "User 1796487179352-7-12: checkout completed in 2249ms\n"
+                        },
+                        {
+                          "text": "User 1796487181601-7-13: checkout completed in 2809ms\n"
+                        },
+                        {
+                          "text": "User 1796487184410-7-14: checkout completed in 2916ms\n"
+                        },
+                        {
+                          "text": "User 1796487187326-7-15: checkout completed in 3681ms\n"
+                        },
+                        {
+                          "text": "User 1796487191008-7-16: checkout completed in 2953ms\n"
+                        },
+                        {
+                          "text": "User 1796487193961-7-17: checkout completed in 2773ms\n"
+                        },
+                        {
+                          "text": "User 1796487196734-7-18: checkout completed in 2612ms\n"
+                        },
+                        {
+                          "text": "User 1796487199347-7-19: checkout completed in 2957ms\n"
+                        },
+                        {
+                          "text": "User 1796487202304-7-20: checkout completed in 3139ms\n"
+                        },
+                        {
+                          "text": "User 1796487205444-7-21: checkout completed in 2503ms\n"
+                        },
+                        {
+                          "text": "User 1796487207947-7-22: checkout completed in 2810ms\n"
+                        },
+                        {
+                          "text": "User 1796487210757-7-23: checkout completed in 3165ms\n"
+                        },
+                        {
+                          "text": "Worker 8: completed 24 checkouts\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:12:32.503Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d20367f1c5e6c694cf00-9ffff9cc4c85f1725569",
+              "file": "checkout-load.spec.js",
+              "line": 57,
+              "column": 5
+            },
+            {
+              "title": "checkout worker 9",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 8,
+                      "status": "passed",
+                      "duration": 62808,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "User 1796487152624-8-0: checkout completed in 2662ms\n"
+                        },
+                        {
+                          "text": "User 1796487155286-8-1: checkout completed in 2342ms\n"
+                        },
+                        {
+                          "text": "User 1796487157628-8-2: checkout completed in 2315ms\n"
+                        },
+                        {
+                          "text": "User 1796487159943-8-3: checkout completed in 1945ms\n"
+                        },
+                        {
+                          "text": "User 1796487161889-8-4: checkout completed in 2666ms\n"
+                        },
+                        {
+                          "text": "User 1796487164555-8-5: checkout completed in 2243ms\n"
+                        },
+                        {
+                          "text": "User 1796487166798-8-6: checkout completed in 2123ms\n"
+                        },
+                        {
+                          "text": "User 1796487168921-8-7: checkout completed in 2206ms\n"
+                        },
+                        {
+                          "text": "User 1796487171128-8-8: checkout completed in 2167ms\n"
+                        },
+                        {
+                          "text": "User 1796487173295-8-9: checkout completed in 2238ms\n"
+                        },
+                        {
+                          "text": "User 1796487175533-8-10: checkout completed in 2350ms\n"
+                        },
+                        {
+                          "text": "User 1796487177883-8-11: checkout completed in 2217ms\n"
+                        },
+                        {
+                          "text": "User 1796487180100-8-12: checkout completed in 2344ms\n"
+                        },
+                        {
+                          "text": "User 1796487182444-8-13: checkout completed in 2909ms\n"
+                        },
+                        {
+                          "text": "User 1796487185354-8-14: checkout completed in 2823ms\n"
+                        },
+                        {
+                          "text": "User 1796487188177-8-15: checkout completed in 4288ms\n"
+                        },
+                        {
+                          "text": "User 1796487192465-8-16: checkout completed in 3256ms\n"
+                        },
+                        {
+                          "text": "User 1796487195721-8-17: checkout completed in 2913ms\n"
+                        },
+                        {
+                          "text": "User 1796487198635-8-18: checkout completed in 2189ms\n"
+                        },
+                        {
+                          "text": "User 1796487200824-8-19: checkout completed in 2979ms\n"
+                        },
+                        {
+                          "text": "User 1796487203803-8-20: checkout completed in 2514ms\n"
+                        },
+                        {
+                          "text": "User 1796487206317-8-21: checkout completed in 2525ms\n"
+                        },
+                        {
+                          "text": "User 1796487208842-8-22: checkout completed in 3023ms\n"
+                        },
+                        {
+                          "text": "User 1796487211866-8-23: checkout completed in 3546ms\n"
+                        },
+                        {
+                          "text": "Worker 9: completed 24 checkouts\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:12:32.601Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d20367f1c5e6c694cf00-cc989dbfc0549d0f658a",
+              "file": "checkout-load.spec.js",
+              "line": 57,
+              "column": 5
+            },
+            {
+              "title": "checkout worker 10",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 9,
+                      "status": "passed",
+                      "duration": 61818,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "User 1796487152541-9-0: checkout completed in 2975ms\n"
+                        },
+                        {
+                          "text": "User 1796487155517-9-1: checkout completed in 2256ms\n"
+                        },
+                        {
+                          "text": "User 1796487157774-9-2: checkout completed in 2281ms\n"
+                        },
+                        {
+                          "text": "User 1796487160055-9-3: checkout completed in 2098ms\n"
+                        },
+                        {
+                          "text": "User 1796487162153-9-4: checkout completed in 2401ms\n"
+                        },
+                        {
+                          "text": "User 1796487164554-9-5: checkout completed in 2245ms\n"
+                        },
+                        {
+                          "text": "User 1796487166799-9-6: checkout completed in 2129ms\n"
+                        },
+                        {
+                          "text": "User 1796487168928-9-7: checkout completed in 2212ms\n"
+                        },
+                        {
+                          "text": "User 1796487171140-9-8: checkout completed in 2306ms\n"
+                        },
+                        {
+                          "text": "User 1796487173446-9-9: checkout completed in 2249ms\n"
+                        },
+                        {
+                          "text": "User 1796487175695-9-10: checkout completed in 2184ms\n"
+                        },
+                        {
+                          "text": "User 1796487177879-9-11: checkout completed in 2112ms\n"
+                        },
+                        {
+                          "text": "User 1796487179991-9-12: checkout completed in 2330ms\n"
+                        },
+                        {
+                          "text": "User 1796487182321-9-13: checkout completed in 3025ms\n"
+                        },
+                        {
+                          "text": "User 1796487185347-9-14: checkout completed in 3124ms\n"
+                        },
+                        {
+                          "text": "User 1796487188471-9-15: checkout completed in 4049ms\n"
+                        },
+                        {
+                          "text": "User 1796487192521-9-16: checkout completed in 2989ms\n"
+                        },
+                        {
+                          "text": "User 1796487195510-9-17: checkout completed in 2494ms\n"
+                        },
+                        {
+                          "text": "User 1796487198004-9-18: checkout completed in 2825ms\n"
+                        },
+                        {
+                          "text": "User 1796487200829-9-19: checkout completed in 2922ms\n"
+                        },
+                        {
+                          "text": "User 1796487203752-9-20: checkout completed in 2574ms\n"
+                        },
+                        {
+                          "text": "User 1796487206326-9-21: checkout completed in 2516ms\n"
+                        },
+                        {
+                          "text": "User 1796487208842-9-22: checkout completed in 3001ms\n"
+                        },
+                        {
+                          "text": "User 1796487211843-9-23: checkout completed in 2483ms\n"
+                        },
+                        {
+                          "text": "Worker 10: completed 24 checkouts\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:12:32.493Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d20367f1c5e6c694cf00-463f884b95d688d55e60",
+              "file": "checkout-load.spec.js",
+              "line": 57,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "product-images.spec.js",
+      "file": "product-images.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Product images validation",
+          "file": "product-images.spec.js",
+          "line": 14,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Product images load for \"Duckworth Woolfill Jacket\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 22617,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:13:33.399Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da34b5688fe4c12a26a0-767f4e2354cde97178ea",
+              "file": "product-images.spec.js",
+              "line": 16,
+              "column": 5
+            },
+            {
+              "title": "Product images load for \"5 Panel Camp Cap\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 7,
+                      "status": "passed",
+                      "duration": 20441,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:13:33.950Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da34b5688fe4c12a26a0-e18e26d8fa06dda34c30",
+              "file": "product-images.spec.js",
+              "line": 16,
+              "column": 5
+            },
+            {
+              "title": "Product images load for \"Red Wing Iron Ranger Boot\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 9187,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:13:34.371Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da34b5688fe4c12a26a0-cbc23b07326665928446",
+              "file": "product-images.spec.js",
+              "line": 16,
+              "column": 5
+            },
+            {
+              "title": "Product images load for \"Whitney pullover\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 9,
+                      "status": "passed",
+                      "duration": 21229,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:13:34.403Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da34b5688fe4c12a26a0-70e39c5d8f06c82d6405",
+              "file": "product-images.spec.js",
+              "line": 16,
+              "column": 5
+            },
+            {
+              "title": "Product images load for \"Scout Backpack\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 8,
+                      "status": "passed",
+                      "duration": 20004,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:13:35.443Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da34b5688fe4c12a26a0-7754e9f917a04ff170e3",
+              "file": "product-images.spec.js",
+              "line": 16,
+              "column": 5
+            },
+            {
+              "title": "Product images load for \"Hudderton Backpack\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 8491,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:13:35.454Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da34b5688fe4c12a26a0-cee38ce763af9b4cd601",
+              "file": "product-images.spec.js",
+              "line": 16,
+              "column": 5
+            },
+            {
+              "title": "Product images load for \"Ayres Chambray\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20510,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:13:35.780Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da34b5688fe4c12a26a0-9b6cd57136a3085900cc",
+              "file": "product-images.spec.js",
+              "line": 16,
+              "column": 5
+            },
+            {
+              "title": "Product images load for \"Gym membership\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 20618,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:13:35.782Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da34b5688fe4c12a26a0-2a6e736a1f9a6e1b6c35",
+              "file": "product-images.spec.js",
+              "line": 16,
+              "column": 5
+            },
+            {
+              "title": "Homepage product images load",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 20746,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-05T16:13:35.797Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da34b5688fe4c12a26a0-f741c97b76542676aa1b",
+              "file": "product-images.spec.js",
+              "line": 33,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T16:12:31.620Z",
+    "duration": 86075.992,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

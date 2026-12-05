@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: expresscart-mongodb
+  namespace: expresscart-demo
+  labels:
+    app: expresscart-mongodb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: expresscart-mongodb
+  template:
+    metadata:
+      labels:
+        app: expresscart-mongodb
+    spec:
+      containers:
+        - name: mongodb
+          image: mongo:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: mongodb
+              containerPort: 27017
+          args: ["mongod"]
+          envFrom:
+            - configMapRef:
+                name: observability-env
+          env:
+            - name: DD_SERVICE
+              value: expresscart-mongodb
+            - name: DD_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+          volumeMounts:
+            - name: mongodb-data
+              mountPath: /data/db
+          readinessProbe:
+            tcpSocket:
+              port: 27017
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 27017
+            initialDelaySeconds: 20
+            periodSeconds: 10
+      volumes:
+        - name: mongodb-data
+          persistentVolumeClaim:
+            claimName: mongodb-data

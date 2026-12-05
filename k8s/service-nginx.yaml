@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: expresscart-nginx
+  namespace: expresscart-demo
+  labels:
+    app: expresscart-nginx
+spec:
+  selector:
+    app: expresscart-nginx
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP

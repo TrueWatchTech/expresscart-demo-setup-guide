@@ -14,6 +14,13 @@ services:
       DD_TRACE_128_BIT_TRACEID_GENERATION_ENABLED: ${DD_TRACE_128_BIT_TRACEID_GENERATION_ENABLED}  # DataKit trace port (default: 9529)
       DD_SERVICE: ${DD_SERVICE_EXPRESSCART}
       DD_TRACE_ENABLED: ${DD_TRACE_ENABLED}
+      # Pyroscope profiling settings - DataKit listens on host:4040
+      PYROSCOPE_SERVER: http://host.docker.internal:4040
+      PYROSCOPE_AUTH_TOKEN: ${PYROSCOPE_AUTH_TOKEN}
+      # Stripe emulation settings
+      STRIPE_EMULATION_ENABLED: "true"
+      STRIPE_EMULATION_MODE: "success"
+      STRIPE_EMULATION_ERROR_MESSAGE: "Emulated Stripe failure"
     ports:
       - "1111:1111"
     extra_hosts:
@@ -38,6 +45,7 @@ services:
       - ./nginx/nginx/nginx.conf:/etc/nginx/nginx.conf  
     ports:
       - '8080:8080'
+      - '8081:8081'
     extra_hosts:
       - "host.docker.internal:172.17.0.1"
     depends_on:
@@ -58,6 +66,7 @@ services:
       - 27017:27017
     extra_hosts:
       - "host.docker.internal:172.17.0.1"
-    command: mongod 
+    command: mongod
+
 volumes:
   expresscart-mongo-data:

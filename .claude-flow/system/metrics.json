@@ -1,0 +1,25 @@
+{
+  "startTime": "2026-05-13T08:58:26.358Z",
+  "lastCheck": "2026-05-13T08:58:27.521Z",
+  "uptime": 1163,
+  "health": 1,
+  "cpu": 5.333333333333333,
+  "memory": {
+    "used": 5832,
+    "total": 12006
+  },
+  "agents": {
+    "total": 0,
+    "active": 0
+  },
+  "tasks": {
+    "pending": 1,
+    "completed": 0,
+    "failed": 0
+  },
+  "requests": {
+    "total": 0,
+    "success": 0,
+    "errors": 0
+  }
+}

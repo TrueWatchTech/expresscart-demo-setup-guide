@@ -1,6 +1,17 @@
 node_modules/
 data/
-public/uploads
+/public/uploads/*
+# Allow the bundled demo images while ignoring uploads added at runtime.
+!/public/uploads/*/
+/public/uploads/*/*
+!/public/uploads/5-panel-camp-cap/5-panel-camp-cap.jpg
+!/public/uploads/ayres-chambray/ayres-chambray.jpg
+!/public/uploads/duckworth-jacket/duckworth-jacket.jpg
+!/public/uploads/gym-membership/gym-membership.jpg
+!/public/uploads/hudderton-backpack/hudderton-backpack.jpg
+!/public/uploads/ranger-boot/ranger-boot.jpg
+!/public/uploads/scout-backpack/scout-backpack.jpg
+!/public/uploads/whitney-pullover/whitney-pullover.jpg
 /config/*-local.json
 .vscode
 **.DS_Store

@@ -1,0 +1,43 @@
+{
+  "swarms": {
+    "swarm-1778662126779-hzgjqp": {
+      "swarmId": "swarm-1778662126779-hzgjqp",
+      "topology": "hierarchical",
+      "maxAgents": 10,
+      "status": "running",
+      "agents": [],
+      "tasks": [],
+      "config": {
+        "topology": "hierarchical",
+        "maxAgents": 10,
+        "strategy": "balanced",
+        "communicationProtocol": "message-bus",
+        "autoScaling": true,
+        "consensusMechanism": "majority"
+      },
+      "createdAt": "2026-05-13T08:48:46.780Z",
+      "updatedAt": "2026-05-13T08:48:46.780Z",
+      "pid": 616162
+    },
+    "swarm-1778662126818-vgbiw8": {
+      "swarmId": "swarm-1778662126818-vgbiw8",
+      "topology": "hierarchical",
+      "maxAgents": 10,
+      "status": "running",
+      "agents": [],
+      "tasks": [],
+      "config": {
+        "topology": "hierarchical",
+        "maxAgents": 10,
+        "strategy": "balanced",
+        "communicationProtocol": "message-bus",
+        "autoScaling": true,
+        "consensusMechanism": "majority"
+      },
+      "createdAt": "2026-05-13T08:48:46.818Z",
+      "updatedAt": "2026-05-13T08:48:46.818Z",
+      "pid": 616162
+    }
+  },
+  "version": "3.0.0"
+}

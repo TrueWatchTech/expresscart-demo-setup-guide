@@ -156,7 +156,7 @@ Before you begin, please make sure you have the following:
 
    Explore **Containers** View by Clicking the names of the container
 
-3. Navigate to **Scenes > New Dashboard**. Under **Template Name** type *Docker*, hit enter. You'll get *Docker Monitor View* Template, Click on it. Give it a name and click confirm.  
+3. Next, lets create a dasboard for docker containers using Templates. Navigate to **Scenes > New Dashboard**. Under **Template Name** type *Docker*, hit enter. You'll get *Docker Monitor View* Template, Click on it. Give it a name and click confirm.  
    
    ![📖 Refer to this snapshot](./png/inframon-3.png)
 

@@ -1,9 +1,36 @@
+:root {
+  --primary-color: #800020; /* Burgundy */
+  --secondary-color: #D4AF37; /* Gold */
+  --background-color: #fafafa;
+  --text-color: #333;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --transition-speed: 0.3s;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Lato', sans-serif;
+}
+
+:root {
+  --primary-color: #800020; /* Burgundy */
+  --secondary-color: #D4AF37; /* Gold */
+  --background-color: #fafafa;
+  --text-color: #333;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --transition-speed: 0.3s;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Lato', sans-serif;
+}
+
 html {
   position: relative;
   min-height: 100%;
 }
 body {
   margin-bottom: 140px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--font-body);
 }
 html,
 body {
@@ -13,7 +40,7 @@ svg {
   pointer-events: none;
 }
 .rating-fill {
-  fill: #ffc107;
+  fill: var(--secondary-color);
 }
 .ratingWrapper {
   padding-left: 15px;
@@ -101,12 +128,15 @@ input[type=number]::-webkit-outer-spin-button {
   margin: 0;
 }
 .navbar-brand {
-  color: #cc3a2c;
-  letter-spacing: 4px;
+  color: var(--primary-color);
+  letter-spacing: 3px;
   padding-left: 20px;
   padding-top: 0;
   height: 80px;
-  font-size: 55px;
+  font-size: 50px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 .navbar-brand > img {
   width: auto;
@@ -403,26 +433,28 @@ input.form-control.customerDetails {
   background-color: #ffffff;
 }
 .navbar-default .navbar-nav > li > a {
-  color: #000000;
+  color: var(--primary-color);
 }
 .navbar-default .navbar-nav > li > a:hover,
 .navbar-default .navbar-nav > li > a:focus {
-  color: #000000;
+  color: var(--secondary-color);
 }
 .btn-warning,
 .btn-primary {
   color: #ffffff !important;
-  background-color: #000000;
-  border-color: #000000;
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
 }
 .btn-primary:hover,
 .btn-primary:active,
 .btn-primary.focus,
 .btn-primary:focus {
   color: #ffffff !important;
-  background-color: #000000 !important;
-  border-color: #000000 !important;
-  opacity: 0.65;
+  background-color: var(--secondary-color) !important;
+  border-color: var(--secondary-color) !important;
+  opacity: 0.85;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 .btn-danger {
   color: #ffffff;
@@ -433,14 +465,20 @@ input.form-control.customerDetails {
   color: #ffffff !important;
   background-color: #cc3a2c !important;
   border-color: #cc3a2c !important;
-  opacity: 0.65;
+  opacity: 0.85;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 a:hover,
 a:focus {
-  color: #000000;
+  color: var(--secondary-color);
 }
 a {
-  color: #000000;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
 }
 .list-group-item.active,
 .list-group-item.active:hover,

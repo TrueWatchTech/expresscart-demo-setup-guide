@@ -640,6 +640,11 @@ router.delete('/admin/settings/discount/delete', restrict, checkAccess, async (r
 // Add image by URL
 router.post('/admin/file/url', restrict, checkAccess, async (req, res) => {
     const db = req.app.db;
+    const imageUrl = typeof req.body.imageUrl === 'string' ? req.body.imageUrl.trim() : '';
+    if(!imageUrl){
+        res.status(400).json({ message: 'Image error. Enter an image URL.' });
+        return;
+    }
 
     // get the product form the DB
     const product = await db.products.findOne({ _id: getId(req.body.productId) });
@@ -651,14 +656,14 @@ router.post('/admin/file/url', restrict, checkAccess, async (req, res) => {
 
     // Check image URL already in list
     if(product.productImages){
-        if(product.productImages.includes(req.body.imageUrl)){
+        if(product.productImages.includes(imageUrl)){
             res.status(400).json({ message: 'Image error. Image with that URL already exists.' });
             return;
         }
     }
 
     // Check image URL already set as main image
-    if(product.productImage === req.body.imageUrl){
+    if(product.productImage === imageUrl){
         res.status(400).json({ message: 'Image error. Image with that URL already exists.' });
         return;
     }
@@ -668,12 +673,12 @@ router.post('/admin/file/url', restrict, checkAccess, async (req, res) => {
         product.productImages = [];
     }
     // Add the image to our images
-    product.productImages.push(req.body.imageUrl);
+    product.productImages.push(imageUrl);
 
     try{
         // if there isn't a product featured image, set this one
         if(!product.productImage){
-            await db.products.updateOne({ _id: getId(req.body.productId) }, { $set: { productImage: req.body.imageUrl } }, { multi: false });
+            await db.products.updateOne({ _id: getId(req.body.productId) }, { $set: { productImage: imageUrl } }, { multi: false });
         }
 
         // Add the images
